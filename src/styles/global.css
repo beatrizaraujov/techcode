@@ -1,1 +1,9 @@
+/* src/styles/global.css */
 @import "tailwindcss";
+
+/* Ajuste opcional para garantir que o fundo e as fontes renderizem com precisão de revista */
+html, body {
+  background-color: #020617;
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+}
+

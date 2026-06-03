@@ -1,36 +1,92 @@
 ---
 
 ---
-<div class="relative w-full max-w-[340px] rounded-[32px] border border-white/10 bg-white/[0.03] backdrop-blur-xl p-6 overflow-hidden shadow-[0_0_80px_rgba(0,255,135,0.08)]">
-  <div class="absolute top-0 right-0 w-[140px] h-[140px] bg-[#00ff87] opacity-[0.08] blur-[80px] rounded-full"></div>
+
+<article 
+  class="group relative w-full max-w-[360px] rounded-[32px] bg-slate-950 p-[1px] flex flex-col justify-between overflow-hidden transition-all duration-300 ease-out hover:shadow-[0_0_60px_rgba(0,255,135,0.20)] hover:scale-[1.02] group-hover:animate-[electric-shake_0.15s_linear_infinite]"
+>
   
-  <div class="flex items-center justify-between mb-10">
-    <span class="text-[10px] uppercase tracking-[0.25em] text-[#00ff87] font-mono">Artigo em destaque</span>
-    <span class="text-xs text-slate-500">05 min</span>
-  </div>
+  
+  <div class="absolute inset-0 bg-[conic-gradient(from_0deg,transparent_60%,#00ff87_85%,transparent_100%)] animate-[spin_4s_linear_infinite] opacity-30 group-hover:opacity-100 group-hover:animate-[spin_1.5s_linear_infinite] transition-all duration-500 pointer-events-none z-0"></div>
 
-  <div class="space-y-6">
+  
+  <div class="relative w-full h-full rounded-[31px] bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950 p-7 flex flex-col justify-between overflow-hidden z-10">
+    
+    
+    <div class="absolute -right-12 -top-12 w-[180px] h-[180px] bg-emerald-500/5 rounded-full blur-[60px] transition-all duration-700 group-hover:bg-emerald-400/15 group-hover:scale-125 pointer-events-none"></div>
+
     <div>
-      <span class="text-xs uppercase tracking-[0.2em] text-slate-500">Inteligência Artificial</span>
-      <h3 class="text-2xl font-bold text-white leading-tight mt-3">
-        O design das interfaces modernas está se tornando cinematográfico.
-      </h3>
-    </div>
-    <p class="text-sm text-slate-400 leading-relaxed">
-      Como motion design, percepção visual e experiência emocional estão redefinindo o frontend moderno.
-    </p>
-  </div>
+      
+      <div class="flex items-center justify-between mb-8">
+        <span class="text-[10px] uppercase tracking-[0.3em] text-emerald-400 font-mono font-bold">
+          sys.config // manifesto
+        </span>
+        <span class="text-[11px] font-mono text-slate-600">
+          v1.0.0
+        </span>
+      </div>
 
-  <div class="mt-10 pt-6 border-t border-white/5 flex items-center justify-between">
-    <div class="flex items-center gap-3">
-      <div class="w-9 h-9 rounded-full bg-slate-800"></div>
-      <div>
-        <p class="text-sm text-white">TechCode</p>
-        <span class="text-xs text-slate-500">Editorial Digital</span>
+      
+      <div class="space-y-6">
+        <div class="font-mono text-xs text-slate-500 leading-relaxed select-none">
+          <span class="text-emerald-400">import</span> &#123; humanThought &#125; <span class="text-emerald-400">from</span> <span class="text-emerald-500">"nature"</span>;
+          <br />
+          <span class="text-emerald-400">import</span> &#123; artificialIntelligence &#125; <span class="text-emerald-400">from</span> <span class="text-emerald-500">"silicon"</span>;
+        </div>
+        
+        
+        <h3 class="text-2xl font-serif text-white leading-tight transition-colors duration-300 group-hover:text-slate-100">
+          A busca pelo equilíbrio entre o <span class="italic font-normal text-emerald-400">pulso biológico</span> e a linha de código.
+        </h3>
+
+        
+        <p class="text-xs sm:text-sm font-mono text-slate-400 leading-relaxed">
+          [log] Monitorando o espaço invisível onde o software molda a cultura contemporânea e altera o comportamento humano.
+        </p>
+
+        
+        <div class="pt-4 border-t border-white/5 space-y-2">
+          <div class="flex justify-between text-[11px] font-mono">
+            <span class="text-slate-500">CORE_ENGINE:</span>
+            <span class="text-slate-300 font-bold">HUMAN_DRIVEN</span>
+          </div>
+          <div class="flex justify-between text-[11px] font-mono">
+            <span class="text-slate-500">THOUGHT_FLOW:</span>
+            <span class="text-emerald-400 font-bold">UNLIMITED</span>
+          </div>
+          <div class="flex justify-between text-[11px] font-mono">
+            <span class="text-slate-500">STATUS:</span>
+            <span class="text-slate-300 animate-pulse">TRANSMITTING...</span>
+          </div>
+        </div>
       </div>
     </div>
-    <button class="text-[#00ff87] text-sm hover:opacity-80 transition-opacity">
-      Ler →
-    </button>
+
+    
+    <div class="mt-8 pt-4 border-t border-white/5 flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-slate-500">
+      <div class="flex items-center gap-2">
+        <div class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></div>
+        <span>
+          live stream
+        </span>
+      </div>
+
+     
+      <div class="text-slate-400 font-bold group-hover:text-emerald-400 transition-colors duration-300">
+        [ feed_active ]
+      </div>
+    </div>
+
   </div>
-</div>
+</article>
+
+<style>
+  @keyframes electric-shake {
+    0% { transform: translate(0, 0) scale(1.02); }
+    20% { transform: translate(-0.5px, 0.5px) scale(1.02); }
+    40% { transform: translate(-0.5px, -0.5px) scale(1.02); }
+    60% { transform: translate(1px, 0.5px) scale(1.02); }
+    80% { transform: translate(-1px, -0.5px) scale(1.02); }
+    100% { transform: translate(0.5px, 0.5px) scale(1.02); }
+  }
+</style>

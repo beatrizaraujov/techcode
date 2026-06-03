@@ -2,28 +2,27 @@
 
 import InsightCard from './InsightCard.astro';
 
-
 const articles = [
   {
-    category: "Architecture",
-    readTime: "15 MIN READ",
-    title: "Constructing the Abstract: Modern Software Foundations",
-    description: "Como a lógica minimalista está redefinindo a forma como construímos sistemas distribuídos de alta performance e tolerância a falhas na era da inteligência artificial aplicada.",
-    slug: "constructing-the-abstract"
+    category: "IA & Criatividade",
+    readTime: "5 MIN",
+    title: "A armadilha do atalho: Criar ou consumir?",
+    description: "Estamos trocando o prazer de construir pela conveniência de pedir. Talvez esse seja o maior paradoxo da era da Inteligência Artificial.",
+    slug: "articles" 
   },
   {
-    category: "Trends",
-    readTime: "08 MIN READ",
-    title: "Rust's Dominance in the Modern Web Stack",
-    description: "A transição inevitável da conveniência pura para a performance bruta de infraestrutura. Por que as ferramentas de build de próxima geração abandonaram o ecossistema clássico de runtime.",
-    slug: "rust-dominance-web-stack"
+    category: "Cultura Digital",
+    readTime: "06 MIN",
+    title: "Estamos consumindo mais do que aprendendo?",
+    description: "A internet nunca ofereceu tanto conhecimento. Ainda assim, nunca pareceu tão difícil transformar informação em compreensão.",
+    slug: "silencio" 
   },
   {
-    category: "Intelligence",
-    readTime: "12 MIN READ",
-    title: "Sistemas Autônomos e Redes Neurais Locais",
-    description: "Uma análise técnica aprofundada sobre a descentralização de modelos de linguagem de grande porte rodando diretamente na borda (edge computing) com consumo energético otimizado.",
-    slug: "sistemas-autonomos-redes-locais"
+    category: "Engenharia de Software",
+    readTime: "06 MIN",
+    title: "Código limpo é uma forma de comunicação",
+    description: "Mais do que organização, um código bem escrito representa clareza de pensamento e respeito por quem virá depois.",
+    slug: "backstage" 
   }
 ];
 ---
@@ -35,32 +34,25 @@ const articles = [
       
       <div>
         <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight mb-4">
-          Curated Insights
+          Perspectivas
         </h2>
         <div class="w-16 h-[3px] bg-[#00ff87] rounded-full"></div>
       </div>
 
-      <a 
-        href="/directory" 
-        class="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-[0.2em] text-slate-400 hover:text-[#00ff87] transition-colors duration-200 group self-start sm:self-auto"
-      >
-        View Full Directory
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-3 h-3 transition-transform duration-200 group-hover:translate-x-1">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h15m0 0l-6.75-6.75M19.5 12l-6.75 6.75" />
-        </svg>
-      </a>
+    
 
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full">
       {
-        articles.map((item) => (
+        articles.map((item, index) => (
           <InsightCard 
             category={item.category}
             readTime={item.readTime}
             title={item.title}
             description={item.description}
-            slug={item.slug}
+            slug={item.slug} 
+            index={index}
           />
         ))
       }
