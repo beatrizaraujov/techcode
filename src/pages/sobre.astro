@@ -1,0 +1,64 @@
+---
+// Página institucional. O texto abaixo é o ponto de partida —
+// fique à vontade para trocar por algo ainda mais seu.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SITE } from "../consts";
+---
+
+<BaseLayout
+  title="Sobre"
+  description="O que é a Tech/Code, por que ela existe e quem escreve por aqui."
+>
+  <section class="mx-auto w-full max-w-page px-6 sm:px-8 lg:px-12">
+    <header class="pt-16 sm:pt-24 pb-10 border-b border-ink">
+      <p class="label label-accent">Sobre a publicação</p>
+      <h1 class="mt-5 font-serif text-h1 leading-[1.05] max-w-wide">
+        Uma revista pessoal sobre tecnologia e atenção
+      </h1>
+    </header>
+
+    <div class="prose max-w-measure py-14 sm:py-20">
+      <p>
+        A Tech/Code nasceu de uma incomodação simples: a tecnologia ficou rápida
+        demais para o tempo que a compreensão exige. Cada edição é um ensaio
+        longo sobre esse desencontro — o que ganhamos com a facilidade e o que
+        deixamos pelo caminho.
+      </p>
+
+      <p>
+        Não é um blog de tutoriais. Não há listas de dez ferramentas, nem
+        promessas de produtividade. Há texto corrido, escrito devagar, sobre
+        software, inteligência artificial, cultura digital e o ofício de
+        construir coisas com código.
+      </p>
+
+      <h2>Como funciona</h2>
+
+      <p>
+        Os ensaios saem em edições numeradas, sem calendário fixo. Cada um
+        termina com uma pergunta em aberto, porque a intenção nunca foi encerrar
+        o assunto — é te fazer pensar depois de fechar a aba. Você pode
+        acompanhar pelo <a href="/rss.xml">feed RSS</a> ou simplesmente voltar
+        quando lembrar.
+      </p>
+
+      <h2>Quem escreve</h2>
+
+      <p>
+        {SITE.author.name} escreve, edita e programa a Tech/Code. Trabalha com
+        {" "}<strong>front-end e design systems</strong> e se interessa
+        especialmente pelo espaço onde interface, linguagem e comportamento se
+        encontram.
+      </p>
+
+      <h2>Como o site foi feito</h2>
+
+      <p>
+        Astro com conteúdo em Markdown, Tailwind sobre uma base de tokens
+        próprios e tipografia Newsreader auto-hospedada. Sem rastreadores, sem
+        banners, sem pop-up pedindo seu e-mail. O site inteiro é HTML estático:
+        carrega rápido porque quase não tem nada sobrando.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

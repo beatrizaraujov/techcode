@@ -1,0 +1,7 @@
+{
+  "//": "Tailwind v4 usa at-rules que o validador de CSS do editor não conhece.",
+  "css.lint.unknownAtRules": "ignore",
+  "files.associations": {
+    "*.css": "tailwindcss"
+  }
+}

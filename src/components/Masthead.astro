@@ -1,0 +1,58 @@
+---
+import { SITE } from "../consts";
+---
+
+<section class="mx-auto w-full max-w-page px-6 sm:px-8 lg:px-12">
+  <div
+    class="py-16 sm:py-24 lg:py-28 grid gap-12 lg:grid-cols-[1.6fr_1fr] lg:gap-20 lg:items-end"
+  >
+    <div>
+      <p class="label label-accent">Revista pessoal · desde 2026</p>
+
+      <h1
+        class="mt-6 font-serif text-display leading-[0.98] tracking-[-0.02em] text-balance"
+      >
+        O que a tecnologia faz com a gente
+      </h1>
+
+      <p class="mt-8 text-lead text-ink-muted max-w-measure text-balance">
+        {SITE.description}
+      </p>
+
+      <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <a
+          href="/ensaios"
+          class="group inline-flex items-center gap-2 border-b-2 border-accent pb-1 hover:text-accent transition-colors"
+        >
+          Começar a ler
+          <span
+            aria-hidden="true"
+            class="transition-transform group-hover:translate-x-1">→</span
+          >
+        </a>
+        <p class="label">
+          Por {SITE.author.name} · {SITE.author.role}
+        </p>
+      </div>
+    </div>
+
+    <!-- Epígrafe: o verso que deu origem ao primeiro ensaio. -->
+    <figure class="lg:pb-2">
+      <blockquote
+        class="border-l border-rule pl-6 font-serif italic text-ink-muted leading-loose"
+      >
+        <p>
+          O prompt nasce, a tela brilha,<br />
+          a resposta pronta vem em trilha.<br />
+          Mas no atalho que a máquina traça,<br />
+          onde mora o brilho? Onde a graça?<br />
+          Transformamos o fazer em apenas pedir,<br />
+          e esquecemos o prazer de construir.
+        </p>
+      </blockquote>
+      <figcaption class="label mt-4 pl-6">
+        {SITE.author.name}, abertura da edição 01
+      </figcaption>
+    </figure>
+  </div>
+</section>

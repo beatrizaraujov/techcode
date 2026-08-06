@@ -1,0 +1,32 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Página não encontrada"
+  description="Esta página não existe (ou não existe mais)."
+>
+  <section
+    class="mx-auto w-full max-w-page px-6 sm:px-8 lg:px-12 py-24 sm:py-36"
+  >
+    <p class="label label-accent">Erro 404</p>
+    <h1 class="mt-5 font-serif text-h1 leading-[1.05] max-w-wide">
+      Esta página seguiu outro caminho
+    </h1>
+    <p class="mt-6 text-lead text-ink-muted max-w-measure text-balance">
+      O endereço não existe, mudou de lugar ou nunca chegou a ser publicado.
+    </p>
+    <p class="mt-10">
+      <a
+        href="/ensaios"
+        class="group inline-flex items-center gap-2 border-b-2 border-accent pb-1 hover:text-accent transition-colors"
+      >
+        Ver todos os ensaios
+        <span
+          aria-hidden="true"
+          class="transition-transform group-hover:translate-x-1">→</span
+        >
+      </a>
+    </p>
+  </section>
+</BaseLayout>

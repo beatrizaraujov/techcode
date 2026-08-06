@@ -1,30 +1,33 @@
 ---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Masthead from "../components/Masthead.astro";
+import FeaturedEssay from "../components/FeaturedEssay.astro";
+import EssayListItem from "../components/EssayListItem.astro";
+import { getEssays } from "../lib/essays";
 
-import Hero from '../components/Hero.astro';
-import CuratedInsights from '../components/CuratedInsights.astro';
-import '../styles/global.css';
-
-
-const pageTitle = "Tech/Code - Decoding The Digital Ecosystem";
-const pageDescription = "An exploration into the deep logic of the machine age. Precision engineering meets high-fidelity digital craftsmanship.";
+const essays = await getEssays();
+const [latest, ...rest] = essays;
 ---
 
-<html lang="pt-BR" class="scroll-smooth">
-    <head>
-        <meta charset="utf-8" />
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="generator" content={Astro.generator} />
-        
-        <title>{pageTitle}</title>
-        <meta name="description" content={pageDescription} />
-    </head>
-    
-    <body class="bg-[#020617] antialiased selection:bg-[#00ff87] selection:text-[#020617] overflow-x-hidden">
-        
-        <Hero />
-        
-        <CuratedInsights />
-        
-    </body>
-</html>
+<BaseLayout>
+  <Masthead />
+
+  {latest && <FeaturedEssay essay={latest} />}
+
+  {
+    rest.length > 0 && (
+      <section class="mx-auto w-full max-w-page px-6 sm:px-8 lg:px-12 pt-20 sm:pt-28">
+        <div class="flex items-baseline justify-between gap-6 pb-6 border-b border-ink">
+          <h2 class="font-serif text-h2">Edições anteriores</h2>
+          <a href="/ensaios" class="label hover:text-accent transition-colors">
+            Ver todos →
+          </a>
+        </div>
+
+        {rest.map((essay) => (
+          <EssayListItem essay={essay} />
+        ))}
+      </section>
+    )
+  }
+</BaseLayout>

@@ -1,0 +1,28 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import EssayListItem from "../../components/EssayListItem.astro";
+import { getEssays } from "../../lib/essays";
+
+const essays = await getEssays();
+---
+
+<BaseLayout
+  title="Ensaios"
+  description="Todos os ensaios publicados na Tech/Code: software, inteligência artificial, atenção e cultura digital."
+>
+  <section class="mx-auto w-full max-w-page px-6 sm:px-8 lg:px-12">
+    <header class="pt-16 sm:pt-24 pb-10 border-b border-ink">
+      <p class="label label-accent">
+        {essays.length}
+        {essays.length === 1 ? "ensaio publicado" : "ensaios publicados"}
+      </p>
+      <h1 class="mt-5 font-serif text-h1 leading-[1.05]">Ensaios</h1>
+      <p class="mt-6 text-lead text-ink-muted max-w-measure text-balance">
+        Textos longos, escritos devagar. Cada edição parte de uma inquietação
+        sobre a forma como construímos — e consumimos — tecnologia.
+      </p>
+    </header>
+
+    {essays.map((essay) => <EssayListItem essay={essay} />)}
+  </section>
+</BaseLayout>

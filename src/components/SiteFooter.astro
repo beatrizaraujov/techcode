@@ -1,0 +1,38 @@
+---
+import { NAV, SITE } from "../consts";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-rule mt-24 sm:mt-32">
+  <div
+    class="mx-auto w-full max-w-page px-6 sm:px-8 lg:px-12 py-12 grid gap-10 sm:grid-cols-[1fr_auto] sm:items-end"
+  >
+    <div class="max-w-measure">
+      <p class="font-serif text-lg">
+        Tech<span class="text-accent">/</span>Code
+      </p>
+      <p class="mt-2 text-meta text-ink-muted">
+        {SITE.description}
+      </p>
+      <p class="label mt-6">
+        Escrito e editado por {SITE.author.name} · Feito com Astro, tipografia
+        Newsreader e nenhuma pressa
+      </p>
+    </div>
+
+    <nav class="flex flex-wrap gap-x-6 gap-y-2" aria-label="Rodapé">
+      {
+        NAV.map((item) => (
+          <a href={item.href} class="label hover:text-accent transition-colors">
+            {item.label}
+          </a>
+        ))
+      }
+      <a href="/rss.xml" class="label hover:text-accent transition-colors">
+        RSS
+      </a>
+      <span class="label text-ink-faint">© {year}</span>
+    </nav>
+  </div>
+</footer>

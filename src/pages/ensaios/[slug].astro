@@ -1,0 +1,28 @@
+---
+import { render } from "astro:content";
+import type { GetStaticPaths } from "astro";
+import EssayLayout from "../../layouts/EssayLayout.astro";
+import { getEssays } from "../../lib/essays";
+
+export const getStaticPaths = (async () => {
+  const essays = await getEssays();
+
+  // essays vem do mais recente para o mais antigo: o "anterior" na leitura
+  // é o próximo item da lista.
+  return essays.map((essay, index) => ({
+    params: { slug: essay.id },
+    props: {
+      essay,
+      prev: essays[index + 1],
+      next: essays[index - 1],
+    },
+  }));
+}) satisfies GetStaticPaths;
+
+const { essay, prev, next } = Astro.props;
+const { Content } = await render(essay);
+---
+
+<EssayLayout essay={essay} prev={prev} next={next}>
+  <Content />
+</EssayLayout>
